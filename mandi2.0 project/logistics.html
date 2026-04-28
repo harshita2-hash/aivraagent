@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Dashboard | Mandi-Agent 2.0</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <div class="logo">MANDI-AGENT <span style="font-weight: 300;">LOGISTICS</span></div>
+            <div class="status-pills">
+                <div class="pill active"><i class="fas fa-satellite"></i> Tracking: Active</div>
+            </div>
+            <div class="user-profile" style="display: flex; gap: 15px; align-items: center;">
+                <div class="pill"><i class="fas fa-signal" style="color: #00f260;"></i> Latency: 4ms</div>
+                <a href="dashboard.html" class="btn" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 8px 15px; font-size: 0.8rem; color: white; text-decoration: none; border-radius: 10px;">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="settings.html" class="btn" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--accent-primary);"><i class="fas fa-user-circle" style="font-size: 1.3rem;"></i></a>
+                <a href="index.html" class="btn" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 8px 15px; font-size: 0.8rem; color: var(--text-muted); text-decoration: none; border-radius: 10px;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <aside class="left-sidebar">
+            <div class="glass-card agent-logistics">
+                <h2><i class="fas fa-satellite-dish" style="color: var(--accent-logistics);"></i> Fleet Control</h2>
+                <div style="font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 12px;">
+                    <div style="padding: 10px; background: rgba(255, 0, 128, 0.05); border: 1px solid var(--accent-logistics); border-radius: 10px;">
+                        <span style="font-weight: 600;">TRUCK #TR-881</span><br>
+                        Route: Mandi -> Warehouse B<br>
+                        Status: <span style="color: var(--accent-farmer);">ON TIME</span>
+                    </div>
+                    <div style="padding: 10px; background: rgba(0, 210, 255, 0.05); border: 1px solid var(--accent-primary); border-radius: 10px;">
+                        <span style="font-weight: 600;">TRUCK #TR-402</span><br>
+                        Route: Farm #402 -> Export Port<br>
+                        Status: <span style="color: var(--accent-logistics);">EN ROUTE</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main>
+            <div class="glass-card" style="flex: 1; display: flex; flex-direction: column;">
+                <h2><i class="fas fa-map-marked-alt"></i> Global Tracking</h2>
+                <div style="flex: 1; background: #0a0b10; border-radius: 20px; border: 1px solid var(--glass-border); position: relative; overflow: hidden;">
+                    <!-- Fleet Visualization Image -->
+                    <img src="assets/global_bg.png" style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.1; filter: saturate(0);">
+                    <!-- Simulated Google Map Overlay -->
+                    <div style="position: absolute; width: 100%; height: 100%; background: url('https://upload.wikimedia.org/wikipedia/commons/e/ec/Map_of_the_World.png') center center; background-size: cover; opacity: 0.15; filter: invert(1) hue-rotate(180deg);"></div>
+                    <div class="radar-sweep" style="width: 250%; height: 250%; opacity: 0.1;"></div>
+                    
+                    <svg style="width: 100%; height: 100%; position: absolute; top: 0; left: 0;">
+                        <!-- Global Trade Routes -->
+                        <path d="M100,100 L300,150 L500,100 L700,250" stroke="var(--accent-logistics)" stroke-width="2" fill="none" stroke-dasharray="10,10" />
+                        <path d="M200,300 L400,200 L600,300" stroke="var(--accent-primary)" stroke-width="1" fill="none" stroke-dasharray="5,5" opacity="0.5" />
+                        
+                        <!-- Shipment Markers -->
+                        <circle cx="100" cy="100" r="5" fill="var(--accent-farmer)" />
+                        <circle cx="700" cy="250" r="5" fill="var(--accent-logistics)" />
+                        
+                        <!-- Live Truck Nodes -->
+                        <g>
+                            <circle cx="0" cy="0" r="8" fill="white" style="filter: drop-shadow(0 0 5px white);">
+                                <animateMotion path="M100,100 L300,150 L500,100 L700,250" dur="12s" repeatCount="indefinite" />
+                            </circle>
+                        </g>
+                    </svg>
+
+                    <div style="position: absolute; bottom: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--accent-logistics); background: rgba(0,0,0,0.7); padding: 12px; border-radius: 8px; border: 1px solid var(--glass-border); backdrop-filter: blur(5px);">
+                        <div><i class="fas fa-ship"></i> SHIPMENT: <span style="color: white;">#RF-402</span></div>
+                        <div><i class="fas fa-map-marker-alt"></i> FROM: <span style="color: white;">Mumbai Port</span></div>
+                        <div><i class="fas fa-arrow-right"></i> TO: <span style="color: white;">Dubai Jebel Ali</span></div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <button class="btn" style="flex: 1; background: rgba(255, 0, 128, 0.1); border: 1px solid var(--accent-logistics); color: var(--accent-logistics);" id="trigger-emergency">
+                        <i class="fas fa-road"></i> Simulate Road Block
+                    </button>
+                    <button class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-route"></i> Optimize All Routes
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="glass-card">
+                <h2><i class="fas fa-bell"></i> Live Alerts</h2>
+                <div id="negotiation-chat" style="height: 300px; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; background: rgba(0,0,0,0.1);">
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">[14:20] System: All fleet nodes synchronized.</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">[14:22] TR-402: Commencing pickup at Farm #402.</div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2><i class="fas fa-gas-pump"></i> Fuel Efficiency</h2>
+                <div style="display: flex; align-items: flex-end; gap: 5px; height: 100px; padding: 10px;">
+                    <div class="market-bar" style="flex: 1; background: var(--accent-logistics); height: 80%; opacity: 0.8; border-radius: 4px;"></div>
+                    <div class="market-bar" style="flex: 1; background: var(--accent-logistics); height: 60%; opacity: 0.8; border-radius: 4px;"></div>
+                    <div class="market-bar" style="flex: 1; background: var(--accent-logistics); height: 90%; opacity: 0.8; border-radius: 4px;"></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item">DIESEL: ₹89.40 <span style="color: var(--accent-logistics);">(+0.2%)</span></div>
+            <div class="ticker-item">PETROL: ₹102.15 <span style="color: var(--accent-farmer);">(-0.4%)</span></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
